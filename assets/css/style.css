@@ -1,0 +1,233 @@
+:root {
+    --bg: #f5f6fb;
+    --card: #ffffff;
+    --accent: #4c6ef5;
+    --accent-dark: #364fc7;
+    --text: #222531;
+    --muted: #6b7280;
+    --border: #e2e8f0;
+    font-size: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    width: min(960px, 90vw);
+    margin: 0 auto;
+    padding: 1.5rem 0;
+}
+
+.site-header {
+    background: radial-gradient(circle at top left, #eef2ff, #d4dcff);
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.lede {
+    margin: 0;
+    color: var(--muted);
+    max-width: 680px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem 0 3rem;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(76, 110, 245, 0.08);
+    border: 1px solid rgba(76, 110, 245, 0.08);
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.field-group label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(76, 110, 245, 0.2);
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.inline {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.primary-btn:hover {
+    background: var(--accent-dark);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 0.75rem;
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1.5rem;
+}
+
+.secondary-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.secondary-btn:active {
+    transform: translateY(1px);
+}
+
+.form-hint {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.response-card {
+    min-height: 200px;
+}
+
+.response-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.response-card li {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px dashed var(--border);
+}
+
+.response-card strong {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.error-text {
+    color: #d64545;
+    font-weight: 600;
+}
+
+.error-msg {
+    display: none;
+    color: #d64545;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+.response-card code {
+    background: #f3f4f6;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.fade-in {
+    animation: fade 0.4s ease forwards;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.site-footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    padding: 1rem 0 2rem;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 1.5rem;
+    }
+}

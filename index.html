@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-3gJwYpMtnxKp0M6+7Z0dBfQp3BTdLuMt5lO9u7ofVY8=" crossorigin="anonymous"></script>
+    <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <p class="eyebrow">College of Web Technology</p>
+            <h1>Online Application / Registration Form</h1>
+            <p class="lede">Fill in your details and submit. Your formatted application preview will appear instantly after a successful submission.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <form id="applicationForm" novalidate>
+                <div class="field-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required>
+                    <span class="error-msg" id="error-fullName"></span>
+                </div>
+                <div class="field-grid">
+                    <div class="field-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                        <span class="error-msg" id="error-email"></span>
+                    </div>
+                    <div class="field-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="9876543210" pattern="^[0-9+\-() ]{7,15}$" required>
+                        <span class="error-msg" id="error-phone"></span>
+                    </div>
+                </div>
+                <div class="field-grid">
+                    <div class="field-group">
+                        <label for="program">Program Applying For</label>
+                        <select id="program" name="program" required>
+                            <option value="">Select a program</option>
+                            <option value="B.Tech Web Engineering">B.Tech Web Engineering</option>
+                            <option value="Diploma UI/UX Design">Diploma UI/UX Design</option>
+                            <option value="Certification Fullstack Development">Certification Fullstack Development</option>
+                        </select>
+                        <span class="error-msg" id="error-program"></span>
+                    </div>
+                    <div class="field-group">
+                        <label for="intake">Preferred Intake</label>
+                        <input type="month" id="intake" name="intake" required>
+                        <span class="error-msg" id="error-intake"></span>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="statement">Personal Statement</label>
+                    <textarea id="statement" name="statement" rows="4" placeholder="Briefly describe your goals"></textarea>
+                    <span class="error-msg" id="error-statement"></span>
+                </div>
+                <div class="field-group">
+                    <label class="inline">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        I confirm the information provided is accurate.
+                    </label>
+                    <span class="error-msg" id="error-consent"></span>
+                </div>
+                <button type="submit" class="primary-btn">Submit Application</button>
+                <p class="form-hint" id="formHint">All fields are validated before submission.</p>
+            </form>
+        </section>
+
+        <section class="card response-card" id="responseCard" aria-live="polite" hidden>
+            <p class="muted">Your formatted response will appear here once submitted.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>&copy; <span id="currentYear"></span> Online Application Demo. Built with HTML, CSS, JavaScript, and jQuery.</small>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
